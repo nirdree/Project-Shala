@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Navbar from "@/components/site/NavbarServer";
+import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import GlowBlobs from "@/components/site/GlowBlobs";
 import StatCounter from "@/components/site/StatCounter";
@@ -8,18 +8,31 @@ import ProjectCard from "@/components/site/ProjectCard";
 import { getDb } from "@/lib/db.js";
 
 export const metadata = {
-  title: "ProjectShala | Buy, Sell & Build Final Year Projects",
-  description: "ProjectShala is India’s student project marketplace for buying, selling and custom building final year projects.",
+  title: "ProjectShala — Buy, Sell & Build Final Year Projects | India's #1 Student Project Marketplace",
+  description:
+    "India's #1 student project marketplace. Buy ready-made final year projects, sell your engineering project, or request a custom build. CSE, IT, ECE, Mechanical, MBA, BCA, MCA, Diploma & more.",
+  keywords: [
+    "buy final year project India",
+    "sell final year project online",
+    "readymade final year project",
+    "final year project marketplace",
+    "student project marketplace India",
+    "final year project 2025-26",
+    "engineering project ideas",
+    "buy BE project online",
+  ],
+  alternates: { canonical: "https://projectshala.in" },
   openGraph: {
-    title: "ProjectShala | Final Year Project Marketplace",
-    description: "Browse student projects, sell your final year project or request a custom build with full handover.",
+    title: "ProjectShala — Buy, Sell & Build Final Year Projects",
+    description:
+      "India's student project marketplace. Browse real final year projects from 373+ colleges or request a custom build.",
     type: "website",
+    url: "https://projectshala.in",
     siteName: "ProjectShala",
+    locale: "en_IN",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "ProjectShala — Final Year Project Marketplace" }],
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  robots: { index: true, follow: true },
 };
 
 const CATEGORIES = [
@@ -76,6 +89,28 @@ const DEFAULT_LATEST_PROJECTS = [
   },
 ];
 
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "ProjectShala",
+    url: "https://projectshala.in",
+    logo: "https://projectshala.in/logo.png",
+    contactPoint: { "@type": "ContactPoint", email: "admin@projectshala.in", contactType: "customer support" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "ProjectShala",
+    url: "https://projectshala.in",
+    potentialAction: {
+      "@type": "SearchAction",
+      target: { "@type": "EntryPoint", urlTemplate: "https://projectshala.in/projects?search={search_term_string}" },
+      "query-input": "required name=search_term_string",
+    },
+  },
+];
+
 export default async function HomePage() {
   let stats = DEFAULT_STATS;
   let latest = DEFAULT_LATEST_PROJECTS;
@@ -108,6 +143,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Navbar />
 
       <main className="flex-1" aria-label="Homepage">

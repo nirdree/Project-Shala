@@ -1,5 +1,22 @@
-
 import Link from "next/link";
+
+const CATEGORY_LINKS = [
+  { label: "Machine Learning Projects", href: "/projects/machine-learning-projects" },
+  { label: "Web Development Projects", href: "/projects/web-development-projects" },
+  { label: "IoT & Embedded Projects", href: "/projects/iot-embedded-projects" },
+  { label: "Deep Learning Projects", href: "/projects/deep-learning-projects" },
+  { label: "Full Stack Projects", href: "/projects/full-stack-projects" },
+  { label: "Data Science Projects", href: "/projects/data-science-projects" },
+  { label: "Mechanical Projects", href: "/projects/mechanical-projects" },
+  { label: "MBA Projects", href: "/projects/mba-projects" },
+  { label: "BCA Projects", href: "/projects/bca-projects" },
+  { label: "MCA Projects", href: "/projects/mca-projects" },
+  { label: "Diploma Projects", href: "/projects/diploma-projects" },
+  { label: "Robotics Projects", href: "/projects/robotics-projects" },
+  { label: "VLSI Projects", href: "/projects/vlsi-projects" },
+  { label: "Blockchain Projects", href: "/projects/blockchain-projects" },
+  { label: "Civil Engineering Projects", href: "/projects/civil-projects" },
+];
 
 export default function Footer() {
   return (
@@ -50,6 +67,21 @@ export default function Footer() {
           </ul>
         </div>
       </div>
+
+      {/* SEO category links — crawlable internal links for all 15 category pages */}
+      <div className="border-t border-white/5 max-w-7xl mx-auto px-5 lg:px-8 py-8">
+        <div className="text-xs uppercase tracking-wider text-white/40 mb-4">Browse by category</div>
+        <ul className="flex flex-wrap gap-x-5 gap-y-2">
+          {CATEGORY_LINKS.map(({ label, href }) => (
+            <li key={href}>
+              <Link href={href} className="text-xs text-white/45 hover:text-white/70 transition-colors">
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+
       <div className="border-t border-white/5 py-5 text-center text-xs text-white/40">
         © {new Date().getFullYear()} ProjectShala — projectshala.in
       </div>
