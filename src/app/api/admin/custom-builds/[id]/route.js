@@ -3,7 +3,7 @@ import { getCurrentAdmin, unauthorized } from "@/lib/auth.js";
 
 export async function GET(request, { params }) {
   try {
-    const id = await params.id;
+    const { id } = await params;
     const admin = await getCurrentAdmin(request);
     if (!admin) return unauthorized();
 
@@ -21,7 +21,7 @@ export async function GET(request, { params }) {
 
 export async function PATCH(request, { params }) {
   try {
-    const id = await params.id;
+    const { id } = await params;
     const admin = await getCurrentAdmin(request);
     if (!admin) return unauthorized();
 

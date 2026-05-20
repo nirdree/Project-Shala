@@ -4,7 +4,8 @@ const PUBLIC_PROJECTION = { _id: 0, driveLink: 0, localPath: 0, students: 0 };
 
 export async function GET(request, { params }) {
   try {
-    const id = await params.id;
+    const { id } = await params;
+    console.log("Fetching project with id:", id);
     const db = await getDb();
     const proj = await db.collection("projects").findOne(
       { id: id, status: "listed" },
