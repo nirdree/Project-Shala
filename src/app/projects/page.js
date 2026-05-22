@@ -3,10 +3,11 @@ import ProjectsPage from "./ProjectsPage";
 import { generateCategoryMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ searchParams }) {
-  const domain = searchParams?.domain || "";
-  const branch = searchParams?.branch || "";
-  const courseType = searchParams?.courseType || "";
-  const year = searchParams?.year || "2025-26";
+  const sp = await searchParams;
+  const domain = sp?.domain || "";
+  const branch = sp?.branch || "";
+  const courseType = sp?.courseType || "";
+  const year = sp?.year || "2025-26";
 
   const { title, description } = generateCategoryMetadata({ domain, branch, courseType, year });
 
